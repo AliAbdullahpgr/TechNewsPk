@@ -9,45 +9,29 @@ interface LogoProps {
 export function Logo({ className, variant = 'default', showIcon = true }: LogoProps) {
   const isDark = variant === 'inverted'
   
-  // Text colors
-  const titleColor = isDark ? 'text-white' : 'text-gray-900'
-  const subtitleColor = 'text-brand-red'
+  const textMain = isDark ? 'text-white' : 'text-slate-900'
+  const textSub = isDark ? 'text-gray-400' : 'text-gray-500'
   
-  // Icon colors
-  const iconBg = isDark ? 'bg-white' : 'bg-black' 
-  const iconFg = isDark ? 'text-black' : 'text-white'
-
   return (
-    <div className={cn("flex items-center gap-2.5", className)}>
+    <div className={cn("flex items-center gap-3", className)}>
       {showIcon && (
-        <div className={cn(
-          "relative flex items-center justify-center w-10 h-10 rounded-lg shadow-sm border overflow-hidden shrink-0 transition-colors",
-          iconBg,
-          iconFg,
-          isDark ? "border-transparent" : "border-gray-200"
-        )}>
-           {/* Modern 'T' Monogram with abstract circuit lines */}
-           <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 z-10">
-              <path d="M5 6a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1h-5v10a1 1 0 01-1 1h-2a1 1 0 01-1-1V9H6a1 1 0 01-1-1V6z" />
-           </svg>
-           
-           {/* Circuit Dot (The red dot) */}
-           <div className="absolute top-1.5 right-1.5 w-2 h-2 bg-brand-red rounded-full z-20"></div>
-           
-           {/* Subtle texture/shine */}
-           <div className="absolute inset-0 bg-gradient-to-tr from-transparent to-white/10 pointer-events-none"></div>
+        <div className="flex items-center gap-[3px] select-none">
+             {/* Abstract Tech Slashes - Representing Code/Speed/Forward Motion */}
+             <div className={cn("w-[6px] h-5 transform -skew-x-12 rounded-[1px]", isDark ? "bg-gray-600" : "bg-gray-300")}></div>
+             <div className={cn("w-[6px] h-7 transform -skew-x-12 rounded-[1px]", isDark ? "bg-gray-300" : "bg-gray-800")}></div>
+             <div className="w-[6px] h-9 transform -skew-x-12 rounded-[1px] bg-brand-red shadow-sm shadow-red-500/20"></div>
         </div>
       )}
       
-      <div className="flex flex-col justify-center -space-y-1">
-        <span className={cn("font-black tracking-tight text-2xl md:text-3xl", titleColor)} style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+      <div className="flex flex-col justify-center leading-none">
+        <h1 className={cn("font-black tracking-tighter text-2xl md:text-3xl", textMain)} style={{ fontFamily: "'Inter Tight', sans-serif" }}>
           TechNews
-        </span>
-        <div className="flex items-center gap-1.5">
-          <div className="h-px bg-brand-red w-3 md:w-4 rounded-full opacity-80"></div>
-          <span className={cn("text-[0.65rem] font-bold uppercase tracking-[0.25em]", subtitleColor)}>
-            Pakistan
-          </span>
+        </h1>
+        <div className="flex items-center gap-2">
+           <span className={cn("text-[0.65rem] font-bold tracking-[0.35em] uppercase pl-[2px]", textSub)}>
+             Pakistan
+           </span>
+           <span className="hidden md:inline-block w-1 h-1 rounded-full bg-brand-yellow"></span>
         </div>
       </div>
     </div>
