@@ -14,23 +14,23 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: 'TechNewPk — Pakistan\'s Tech Opportunities, Daily',
-    template: '%s | TechNewPk',
+    default: 'TechNews pk — Pakistan\'s Tech Opportunities, Daily',
+    template: '%s | TechNews pk',
   },
   description: 'A digital newspaper for Pakistan\'s tech community. Hackathons, events, scholarships, grants, conferences, and courses — all in one place.',
   keywords: ['hackathons pakistan', 'tech scholarships pakistan', 'tech events lahore', 'tech events karachi', 'tech opportunities pakistan'],
-  authors: [{ name: 'TechNewPk' }],
+  authors: [{ name: 'TechNews pk' }],
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://technewpk.com',
-    siteName: 'TechNewPk',
-    title: 'TechNewPk — Pakistan\'s Tech Opportunities, Daily',
+    siteName: 'TechNews pk',
+    title: 'TechNews pk — Pakistan\'s Tech Opportunities, Daily',
     description: 'A digital newspaper for Pakistan\'s tech community. Hackathons, events, scholarships, grants, conferences, and courses — all in one place.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TechNewPk — Pakistan\'s Tech Opportunities, Daily',
+    title: 'TechNews pk — Pakistan\'s Tech Opportunities, Daily',
     description: 'A digital newspaper for Pakistan\'s tech community.',
   },
   robots: {

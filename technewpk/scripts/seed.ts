@@ -1,4 +1,8 @@
 import { createClient } from '@sanity/client'
+import * as dotenv from 'dotenv'
+
+// Load environment variables from .env.local
+dotenv.config({ path: '.env.local' })
 
 const client = createClient({
   projectId: 'x7a2mnye',
@@ -7,6 +11,8 @@ const client = createClient({
   useCdn: false,
   token: process.env.SANITY_API_TOKEN,
 })
+
+console.log('Token loaded:', process.env.SANITY_API_TOKEN ? 'Yes (length: ' + process.env.SANITY_API_TOKEN.length + ')' : 'No')
 
 const dummyOpportunities = [
   // HACKATHONS

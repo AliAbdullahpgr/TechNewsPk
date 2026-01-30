@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --color-primary: #000000;
+    --color-secondary: #222222;
+    --color-white: #ffffff;
+    --color-light-gray: #f2f2f2;
+    --color-border: #e0e0e0;
+
+    /* NewsTech Brand Colors */
+    --color-accent-tech: #8b5cf6;
+    /* Purple */
+    --color-accent-pakistan: #006400;
+    /* Dark Green */
+    --color-accent-business: #1f2937;
+    /* Dark Gray */
+    --color-accent-sports: #10b981;
+    /* Green */
+    --color-accent-special: #db2777;
+    /* Pink */
+    --color-accent-videos: #f59e0b;
+    /* Yellow */
+    --color-accent-health: #ef4444;
+    /* Red */
+    --color-accent-world: #3b82f6;
+    /* Blue */
+
+    --color-brand-red: #ea1821;
+    --color-brand-yellow: #fcce18;
+
+    --color-text-primary: #121212;
+    --color-text-secondary: #555555;
+    --color-background: #ffffff;
+    --color-background-light: #f9f9f9;
+
+    /* Shadows - Minimal/None for "No Fluff" */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  }
+
+  html {
+    font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--color-brand-red);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-inter-tight), 'Inter Tight', sans-serif;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.2;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--color-brand-yellow);
+    color: black;
+  }
+}
+
+@layer components {
+  /*
+  .container-main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  */
+
+  /* Section heading */
+  .section-heading {
+    font-family: var(--font-inter-tight), 'Inter Tight', sans-serif;
+    @apply text-2xl font-bold mb-6 flex items-center gap-3 border-l-4 pl-3;
+    border-color: var(--color-brand-red);
+    color: var(--color-primary);
+  }
+
+  /* Article Card - Clean News Style */
+  .article-card {
+    @apply bg-white flex flex-col h-full border-b border-gray-100 pb-4 mb-4;
+    transition: none;
+  }
+
+  .article-card:hover .article-title {
+    color: var(--color-brand-red);
+    text-decoration: underline;
+  }
+
+  .article-image-wrapper {
+    @apply relative w-full overflow-hidden mb-3;
+    padding-bottom: 56.25%;
+    background-color: #eee;
+  }
+
+  .article-image {
+    @apply absolute top-0 left-0 w-full h-full object-cover;
+  }
+
+  .article-content {
+    @apply flex flex-col gap-2;
+  }
+
+  .article-title {
+    font-family: var(--font-inter-tight), 'Inter Tight', sans-serif;
+    @apply text-lg font-bold leading-tight;
+    color: var(--color-text-primary);
+  }
+
+  .article-excerpt {
+    @apply text-sm text-gray-600 line-clamp-2;
+  }
+
+  .article-meta {
+    @apply text-xs font-bold text-gray-500 uppercase tracking-wide mt-1;
+  }
+
+  /* Category Badge - Rectangular & Bold */
+  .category-badge {
+    @apply inline-block px-2 py-0.5 text-xs font-bold text-white uppercase mb-2 w-max;
+  }
+
+  .category-hackathon {
+    background-color: var(--color-accent-tech);
+  }
+
+  .category-event {
+    background-color: var(--color-accent-videos);
+    color: black;
+  }
+
+  .category-scholarship {
+    background-color: var(--color-accent-pakistan);
+  }
+
+  .category-grant {
+    background-color: var(--color-accent-business);
+  }
+
+  .category-conference {
+    background-color: var(--color-accent-world);
+  }
+
+  .category-course {
+    background-color: var(--color-accent-special);
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center font-bold text-sm px-6 py-3 transition-colors uppercase tracking-wider;
+    border-radius: 0;
+  }
+
+  .btn-primary {
+    @apply text-white;
+    background-color: var(--color-brand-red);
+  }
+
+  .btn-primary:hover {
+    @apply bg-red-700;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-black text-black bg-transparent;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-black text-white;
+  }
+
+  /* Form Elements */
+  .input {
+    @apply w-full px-4 py-3 border-2 border-gray-200 bg-gray-50 text-black outline-none;
+    border-radius: 0;
+  }
+
+  .input:focus {
+    @apply border-black bg-white;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Stagger animation delays for children */
+.stagger-children>*:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.stagger-children>*:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.stagger-children>*:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.stagger-children>*:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.stagger-children>*:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.stagger-children>*:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.stagger-children>*:nth-child(7) {
+  animation-delay: 0.7s;
+}
+
+.stagger-children>*:nth-child(8) {
+  animation-delay: 0.8s;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .article-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .article-hero .article-title {
+    font-size: 1.5rem;
+  }
+
+  .container-main {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-main {
+    padding: 0 1rem;
+  }
+
+  .article-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .article-title {
+    font-size: 1rem;
+  }
+
+  .article-hero .article-title {
+    font-size: 1.25rem;
+  }
+
+  .section {
+    @apply py-8;
+  }
+}
+
+@media (max-width: 576px) {
+  .section-heading {
+    font-size: 1.25rem;
+  }
+
+  .article-content {
+    padding: 1rem;
+  }
+
+  .article-hero .article-content {
+    padding: 1.25rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply px-4 py-2.5 text-sm;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

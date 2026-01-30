@@ -5,43 +5,37 @@ const categories = [
     name: 'Hackathons',
     slug: 'hackathons',
     description: 'Coding competitions & buildathons',
-    icon: '🏆',
-    color: 'bg-accent-blue',
+    color: 'bg-accent-tech',
   },
   {
     name: 'Events',
     slug: 'events',
     description: 'Tech talks, workshops & meetups',
-    icon: '🎤',
-    color: 'bg-accent-yellow',
+    color: 'bg-accent-videos',
   },
   {
     name: 'Scholarships',
     slug: 'scholarships',
     description: 'Educational funding opportunities',
-    icon: '🎓',
-    color: 'bg-accent-green',
+    color: 'bg-accent-pakistan',
   },
   {
     name: 'Grants',
     slug: 'grants',
     description: 'Project & startup funding',
-    icon: '💰',
-    color: 'bg-purple-600',
+    color: 'bg-accent-business',
   },
   {
     name: 'Conferences',
     slug: 'conferences',
     description: 'Tech conferences & summits',
-    icon: '🌐',
-    color: 'bg-accent-red',
+    color: 'bg-accent-world',
   },
   {
     name: 'Courses',
     slug: 'courses',
     description: 'Free & discounted learning',
-    icon: '📚',
-    color: 'bg-blue-500',
+    color: 'bg-accent-special',
   },
 ]
 
@@ -52,18 +46,17 @@ export function CategoryNav() {
         <Link
           key={category.slug}
           href={`/${category.slug}`}
-          className="group bg-white rounded-md shadow-card hover:shadow-card-hover transition-all hover:-translate-y-1 overflow-hidden"
+          className="group block bg-white border-2 border-black hover:bg-black hover:text-white transition-colors"
         >
-          <div className={`${category.color} h-2`} />
-          <div className="p-5 text-center">
-            <span className="text-3xl block mb-3">{category.icon}</span>
+          <div className={`${category.color} h-2 w-full`} />
+          <div className="p-4 text-center">
             <h3
-              className="font-bold text-text-primary group-hover:text-accent-blue transition-colors"
+              className="font-black text-lg uppercase mb-1"
               style={{ fontFamily: "'Inter Tight', sans-serif" }}
             >
               {category.name}
             </h3>
-            <p className="text-xs text-text-secondary mt-2">{category.description}</p>
+            <p className="text-xs font-medium opacity-70">{category.description}</p>
           </div>
         </Link>
       ))}
