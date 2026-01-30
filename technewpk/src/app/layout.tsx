@@ -54,12 +54,14 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1 bg-bg-light">
-          {children}
-        </main>
-        <Footer />
+      <body className="bg-white">
+        <div className="site-shell min-h-screen flex flex-col">
+          <Header />
+          <main className="flex-1 bg-bg-light">
+            {children}
+          </main>
+          <Footer />
+        </div>
       </body>
     </html>
   )

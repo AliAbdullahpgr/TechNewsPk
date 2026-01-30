@@ -54,7 +54,7 @@ export default async function HomePage() {
   return (
     <div className="bg-white min-h-screen font-sans">
       {/* 1. Hero / Masthead Section */}
-      <section className="bg-brand-red text-white py-12 md:py-16 border-b-4 border-black">
+      <section className=" bg-brand-red text-white py-12 md:py-16 border-b-4 border-black">
         <div className="container-main">
           <div className="max-w-4xl">
             <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none mb-6" style={{ fontFamily: "'Inter Tight', sans-serif" }}>

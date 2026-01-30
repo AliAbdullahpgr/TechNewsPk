@@ -51,7 +51,7 @@ const config: Config = {
         '3xl': '0px',
       },
       maxWidth: {
-        'container': '1280px',
+        'container': '1140px',
       },
       boxShadow: {
         'card': '0 2px 4px rgba(0,0,0,0.1)',
