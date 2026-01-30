@@ -32,7 +32,7 @@ export function OpportunityFilters({ basePath }: OpportunityFiltersProps) {
   const hasFilters = currentCity || currentType || currentSort !== 'deadline'
 
   return (
-    <div className="bg-white p-4 rounded-md shadow-card mb-8">
+    <div className="bg-white border border-gray-200 p-4 mb-8">
       <div className="flex flex-wrap items-center gap-4">
         {/* City Filter */}
         <div className="flex items-center gap-2">
@@ -43,7 +43,7 @@ export function OpportunityFilters({ basePath }: OpportunityFiltersProps) {
             id="city"
             value={currentCity}
             onChange={(e) => updateFilter('city', e.target.value)}
-            className="px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue bg-white text-text-primary cursor-pointer min-w-[120px]"
+            className="px-3 py-2 text-sm border border-gray-300 focus:outline-none focus:border-black bg-white text-text-primary cursor-pointer min-w-[120px]"
           >
             <option value="">All Cities</option>
             {CITIES.map((city) => (
@@ -63,7 +63,7 @@ export function OpportunityFilters({ basePath }: OpportunityFiltersProps) {
             id="type"
             value={currentType}
             onChange={(e) => updateFilter('type', e.target.value)}
-            className="px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue bg-white text-text-primary cursor-pointer min-w-[100px]"
+            className="px-3 py-2 text-sm border border-gray-300 focus:outline-none focus:border-black bg-white text-text-primary cursor-pointer min-w-[100px]"
           >
             <option value="">All</option>
             <option value="in-person">In-Person</option>
@@ -81,7 +81,7 @@ export function OpportunityFilters({ basePath }: OpportunityFiltersProps) {
             id="sort"
             value={currentSort}
             onChange={(e) => updateFilter('sort', e.target.value)}
-            className="px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue bg-white text-text-primary cursor-pointer min-w-[150px]"
+            className="px-3 py-2 text-sm border border-gray-300 focus:outline-none focus:border-black bg-white text-text-primary cursor-pointer min-w-[150px]"
           >
             <option value="deadline">Deadline (Soonest)</option>
             <option value="recent">Recently Added</option>
@@ -92,7 +92,7 @@ export function OpportunityFilters({ basePath }: OpportunityFiltersProps) {
         {hasFilters && (
           <button
             onClick={clearFilters}
-            className="ml-auto text-sm text-accent-blue hover:text-accent-blue-dark font-medium transition-colors flex items-center gap-1"
+            className="ml-auto text-sm text-brand-red hover:text-black font-medium transition-colors flex items-center gap-1"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

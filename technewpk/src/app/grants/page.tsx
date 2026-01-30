@@ -1,10 +1,8 @@
 import { Metadata } from 'next'
-import { Suspense } from 'react'
-import { OpportunityCard } from '@/components/opportunity/OpportunityCard'
-import { OpportunityFilters } from '@/components/opportunity/OpportunityFilters'
+import { CategoryPageLayout } from '@/components/opportunity/CategoryPageLayout'
 import { sanityFetch } from '@/lib/sanity/client'
-import { opportunitiesByCategoryQuery } from '@/lib/sanity/queries'
-import type { Opportunity, LocationType, City } from '@/lib/sanity/types'
+import { categoryCounts, opportunitiesByCategoryQuery, recentOpportunitiesSidebarQuery } from '@/lib/sanity/queries'
+import type { Opportunity, LocationType, City, CategoryCounts } from '@/lib/sanity/types'
 
 export const metadata: Metadata = {
   title: 'Tech Grants & Funding in Pakistan',
@@ -48,41 +46,43 @@ async function getOpportunities(filters: PageProps['searchParams']): Promise<Opp
   }
 }
 
+async function getRecentOpportunities(): Promise<Opportunity[]> {
+  try {
+    return await sanityFetch<Opportunity[]>({
+      query: recentOpportunitiesSidebarQuery,
+    })
+  } catch {
+    return []
+  }
+}
+
+async function getCategoryCounts(): Promise<CategoryCounts | null> {
+  try {
+    return await sanityFetch<CategoryCounts>({
+      query: categoryCounts,
+    })
+  } catch {
+    return null
+  }
+}
+
 export default async function GrantsPage({ searchParams }: PageProps) {
-  const opportunities = await getOpportunities(searchParams)
+  const [opportunities, recentOpportunities, counts] = await Promise.all([
+    getOpportunities(searchParams),
+    getRecentOpportunities(),
+    getCategoryCounts(),
+  ])
 
   return (
-    <div className="bg-bg-light py-10">
-      <div className="container-main">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-text-primary mb-2" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
-            Grants & Funding
-          </h1>
-          <p className="text-text-secondary">
-            Project grants, startup funding, and fellowships for Pakistani tech builders.
-          </p>
-          <p className="text-sm text-text-secondary mt-2">
-            {opportunities.length} opportunit{opportunities.length === 1 ? 'y' : 'ies'} available
-          </p>
-        </div>
-
-        <Suspense fallback={<div className="h-12 bg-white rounded-md animate-pulse" />}>
-          <OpportunityFilters basePath="/grants" />
-        </Suspense>
-
-        {opportunities.length > 0 ? (
-          <div className="article-grid">
-            {opportunities.map((opportunity) => (
-              <OpportunityCard key={opportunity._id} opportunity={opportunity} />
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-16 bg-white rounded-md shadow-card">
-            <p className="text-text-secondary mb-4">No grants available at the moment.</p>
-            <p className="text-sm text-text-secondary">Check back soon for funding opportunities!</p>
-          </div>
-        )}
-      </div>
-    </div>
+    <CategoryPageLayout
+      title="Grants & Funding"
+      description="Project grants, startup funding, and fellowships for Pakistani tech builders."
+      basePath="/grants"
+      opportunities={opportunities}
+      recentOpportunities={recentOpportunities}
+      categoryCounts={counts}
+      emptyTitle="No grants available at the moment."
+      emptyHint="Check back soon for funding opportunities."
+    />
   )
 }

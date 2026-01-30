@@ -53,6 +53,13 @@ export const allOpportunitiesQuery = `
   }
 `
 
+// Get recent opportunities for sidebar widgets
+export const recentOpportunitiesSidebarQuery = `
+  *[_type == "opportunity" && status == "published"] | order(publishedAt desc) [0...5] {
+    ${opportunityCardFields}
+  }
+`
+
 // Get opportunities by category
 export const opportunitiesByCategoryQuery = `
   *[_type == "opportunity" && status == "published" && category == $category] | order(deadline asc) {

@@ -6,7 +6,7 @@ import type { Opportunity } from '@/lib/sanity/types'
 
 interface OpportunityCardProps {
   opportunity: Opportunity
-  variant?: 'default' | 'compact' | 'hero' | 'featured'
+  variant?: 'default' | 'compact' | 'hero' | 'featured' | 'row'
   index?: number
 }
 
@@ -67,6 +67,11 @@ export function OpportunityCard({ opportunity, variant = 'default' }: Opportunit
     return (
       <article className="group mb-6 border-b border-gray-100 pb-4 last:border-0 last:pb-0">
         <div className="flex gap-4">
+          {imageUrl && (
+            <div className="w-24 h-16 relative bg-gray-200 shrink-0">
+              <Image src={imageUrl} alt={title} fill className="object-cover" />
+            </div>
+          )}
           <div className="flex-1">
             <span className={`inline-block px-2 py-0.5 text-[10px] font-bold uppercase mb-1 ${categoryClass}`}>
               {category}
@@ -80,17 +85,50 @@ export function OpportunityCard({ opportunity, variant = 'default' }: Opportunit
               {dateStr}
             </div>
           </div>
-          {imageUrl && (
-            <div className="w-24 h-16 relative bg-gray-200 shrink-0">
-              <Image src={imageUrl} alt={title} fill className="object-cover" />
-            </div>
-          )}
         </div>
       </article>
     )
   }
 
-  // 3. DEFAULT VARIANT (Standard News Grid Card)
+  // 3. ROW VARIANT (Category pages, image left + content right)
+  if (variant === 'row') {
+    return (
+      <article className="group flex flex-col md:flex-row gap-6 pb-8 border-b border-gray-200 last:border-b-0 last:pb-0">
+        <Link href={href} className="block relative w-full md:w-[280px] aspect-[4/3] shrink-0 overflow-hidden bg-gray-100">
+          {imageUrl ? (
+            <Image src={imageUrl} alt={title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-gray-400 font-bold bg-gray-200">NO IMAGE</div>
+          )}
+        </Link>
+
+        <div className="flex flex-col">
+          <span className={`inline-block px-3 py-1 text-xs font-bold uppercase mb-2 ${categoryClass}`}>
+            {category}
+          </span>
+          <Link href={href} className="group-hover:text-brand-red transition-colors">
+            <h2 className="text-2xl font-bold leading-tight mb-3" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+              {title}
+            </h2>
+          </Link>
+          <p className="text-sm text-gray-600 line-clamp-3 mb-4 leading-relaxed">
+            {description}
+          </p>
+          <div className="mt-auto flex items-center text-xs font-bold text-gray-500 uppercase tracking-wide gap-2">
+            <span className="text-black">TechNews pk</span>
+            {dateStr && (
+              <>
+                <span className="text-gray-300">|</span>
+                <span>{dateStr}</span>
+              </>
+            )}
+          </div>
+        </div>
+      </article>
+    )
+  }
+
+  // 4. DEFAULT VARIANT (Standard News Grid Card)
   return (
     <article className="group flex flex-col h-full mb-8">
       <Link href={href} className="block relative w-full aspect-video mb-3 overflow-hidden bg-gray-100">

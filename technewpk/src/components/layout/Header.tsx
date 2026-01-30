@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Logo } from './Logo'
 
 const navigation = [
@@ -16,6 +17,7 @@ const navigation = [
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const pathname = usePathname()
 
   const currentDate = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
@@ -73,20 +75,22 @@ export function Header() {
       </div>
 
       {/* 3. Navigation Bar - Black */}
-      <nav className="bg-black text-white sticky top-0 z-50 shadow-md">
+      <nav className="bg-black text-white sticky top-0 z-50 shadow-md overflow-visible">
         <div className="container-main flex items-center justify-between h-12">
           {/* Desktop Nav */}
           <ul className="hidden md:flex items-center h-full">
-            {navigation.map((item) => (
+            {navigation.map((item) => {
+              const isActive = pathname === item.href
+              return (
               <li key={item.name} className="h-full">
                 <Link
                   href={item.href}
-                  className="flex items-center h-full px-4 text-sm font-bold uppercase tracking-wide transition-colors hover:text-brand-yellow"
+                  className={`nav-link flex items-center h-full px-4 text-sm font-bold uppercase tracking-wide transition-colors ${isActive ? 'is-active' : ''}`}
                 >
                   {item.name}
                 </Link>
               </li>
-            ))}
+            )})}
           </ul>
 
           {/* Utilities */}
@@ -106,16 +110,18 @@ export function Header() {
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-black text-white p-4">
-          {navigation.map((item) => (
+          {navigation.map((item) => {
+            const isActive = pathname === item.href
+            return (
             <Link
               key={item.name}
               href={item.href}
-              className="block py-2 text-sm font-bold uppercase border-b border-gray-800 hover:text-brand-yellow"
+              className={`nav-link block py-2 text-sm font-bold uppercase border-b border-gray-800 ${isActive ? 'is-active' : ''}`}
               onClick={() => setMobileMenuOpen(false)}
             >
               {item.name}
             </Link>
-          ))}
+          )})}
         </div>
       )}
 
