@@ -58,7 +58,7 @@ export function CategoryPageLayout({
 
             <div className="bg-white border border-gray-200 p-6">
               {opportunities.length > 0 ? (
-                <div className="flex flex-col">
+                <div className="flex flex-col space-y-6">
                   {opportunities.map((opportunity) => (
                     <OpportunityCard key={opportunity._id} opportunity={opportunity} variant="row" />
                   ))}

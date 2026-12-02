@@ -29,6 +29,7 @@ export function OpportunityCard({ opportunity, variant = 'default' }: Opportunit
 
   const categoryClass = getCategoryClass(category)
   const dateStr = publishedAt ? new Date(publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''
+  const authorLabel = organizer || 'TechNewPk'
 
   // 1. HERO VARIANT (Big, maybe image overlay or side-by-side)
   if (variant === 'hero' || variant === 'featured') {
@@ -93,33 +94,35 @@ export function OpportunityCard({ opportunity, variant = 'default' }: Opportunit
   // 3. ROW VARIANT (Category pages, image left + content right)
   if (variant === 'row') {
     return (
-      <article className="group flex flex-col md:flex-row gap-6 pb-8 border-b border-gray-200 last:border-b-0 last:pb-0">
-        <Link href={href} className="block relative w-full md:w-[280px] aspect-[4/3] shrink-0 overflow-hidden bg-gray-100">
+      <article className="bg-white rounded-lg overflow-hidden flex flex-col md:flex-row">
+        <Link href={href} className="block relative w-full md:w-5/12 h-56 md:h-auto overflow-hidden bg-gray-100">
           {imageUrl ? (
-            <Image src={imageUrl} alt={title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+            <Image src={imageUrl} alt={title} fill className="object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-gray-400 font-bold bg-gray-200">NO IMAGE</div>
           )}
         </Link>
 
-        <div className="flex flex-col">
-          <span className={`inline-block px-3 py-1 text-xs font-bold uppercase mb-2 ${categoryClass}`}>
-            {category}
-          </span>
-          <Link href={href} className="group-hover:text-brand-red transition-colors">
-            <h2 className="text-2xl font-bold leading-tight mb-3" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+        <div className="w-full md:w-7/12 p-6 md:p-8 flex flex-col justify-center">
+          <div className="mb-4">
+            <span className={`inline-flex px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-sm ${categoryClass}`}>
+              {category}
+            </span>
+          </div>
+          <Link href={href}>
+            <h2 className="text-2xl md:text-3xl font-extrabold leading-tight mb-6" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
               {title}
             </h2>
           </Link>
-          <p className="text-sm text-gray-600 line-clamp-3 mb-4 leading-relaxed">
+          <p className="text-sm md:text-base text-gray-600 line-clamp-3 mb-6 leading-relaxed">
             {description}
           </p>
-          <div className="mt-auto flex items-center text-xs font-bold text-gray-500 uppercase tracking-wide gap-2">
-            <span className="text-black">TechNews pk</span>
+          <div className="flex items-center text-[11px] md:text-xs font-bold tracking-wide text-gray-900 uppercase">
+            <span className="mr-2">{authorLabel}</span>
             {dateStr && (
               <>
-                <span className="text-gray-300">|</span>
-                <span>{dateStr}</span>
+                <span className="text-gray-400 mx-2">•</span>
+                <span className="text-gray-500 font-medium">{dateStr}</span>
               </>
             )}
           </div>
